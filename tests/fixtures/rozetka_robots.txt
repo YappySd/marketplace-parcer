@@ -1,0 +1,20 @@
+User-Agent: *
+Disallow: /cgi-bin
+Disallow: */search/
+Disallow: /*tab=*
+Disallow: /*?*
+Disallow: /*,*
+Disallow: */cabinet/*
+Disallow: /*sort=*
+Disallow: */seller/*
+Disallow: */section/*/*/
+Allow: */section/*/producer=*/
+Allow: /*?utm_l=r*
+Allow: /api/*/*
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: Epochal-Search
+Crawl-delay: 2
+Disallow: /cgi-bin
