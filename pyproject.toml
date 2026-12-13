@@ -1,0 +1,21 @@
+[project]
+name = "marketplace-parser"
+version = "1.0.0"
+description = "Збір цін і наявності з Rozetka та OLX у Excel, CSV або Google Таблицю"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "selectolax>=1.0", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.45"]
+gsheets = ["gspread>=6.0"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+mpparser = "mpparser.__main__:main"
+
+[tool.setuptools]
+packages = ["mpparser", "mpparser.parsers"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
