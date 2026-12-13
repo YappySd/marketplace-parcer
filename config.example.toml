@@ -1,0 +1,35 @@
+# Скопіюйте у config.toml і змініть під себе.
+
+[settings]
+max_pages = 3                 # сторінок з кожної підбірки
+delay_seconds = [2.0, 4.0]    # випадкова пауза між запитами до одного сайту
+retries = 4                   # повтори при 429/5xx/таймаутах
+timeout = 20
+respect_robots = true         # не ходити на сторінки, заборонені robots.txt
+output_dir = "output"
+formats = ["xlsx", "csv"]
+
+[[targets]]
+source = "rozetka"
+name = "Ноутбуки — топ продажів"
+url = "https://rozetka.com.ua/ua/notebooks/c80004/top-sales=true/"
+
+[[targets]]
+source = "rozetka"
+name = "Ноутбуки ASUS"
+url = "https://rozetka.com.ua/ua/notebooks/c80004/producer=asus/"
+max_pages = 2
+
+[[targets]]
+source = "olx"
+name = "iPhone 13 (OLX)"
+url = "https://www.olx.ua/uk/elektronika/q-iphone-13/"
+
+# Вивантаження в Google Таблицю (необов'язково):
+# 1) створіть сервісний акаунт у Google Cloud і завантажте JSON-ключ;
+# 2) дайте його email доступ «Редактор» до таблиці;
+# 3) розкоментуйте блок нижче.
+# [google_sheets]
+# spreadsheet_id = "1AbC...ідентифікатор_з_адреси_таблиці"
+# worksheet = "Товари"
+# credentials_file = "service_account.json"
